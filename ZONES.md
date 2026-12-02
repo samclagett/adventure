@@ -17,11 +17,11 @@ A claim older than 7 days with no activity can be taken over after a message to 
 
 | Zone | Folder(s) | Claimed by | Doing | Since |
 |---|---|---|---|---|
-| map | `src/zones/map/` | free | | |
-| hitlist | `src/zones/hitlist/` | free | | |
-| conditions | `src/zones/conditions/`, `scripts/conditions/` | free | | |
-| campsites | `src/zones/campsites/`, `scripts/campsites/` | free | | |
-| spot | `src/zones/spot/` | free | | |
-| shared | `src/zones/shared/`, `src/main.ts`, `src/style.css` | free | | |
-| infra | `.github/`, `supabase/`, `package.json`, config files | free | | |
+| map | `src/zones/map/` | Sam (Claude) | Light theme redesign, full-screen fix | 2026-12-02 |
+| hitlist | `src/zones/hitlist/` | Sam (Claude) | Light theme redesign, full-screen fix | 2026-12-02 |
+| conditions | `src/zones/conditions/`, `scripts/conditions/` | Sam (Claude) | Light theme redesign, full-screen fix | 2026-12-02 |
+| campsites | `src/zones/campsites/`, `scripts/campsites/` | Sam (Claude) | Light theme redesign, full-screen fix | 2026-12-02 |
+| spot | `src/zones/spot/` | Sam (Claude) | Light theme redesign, full-screen fix | 2026-12-02 |
+| shared | `src/zones/shared/`, `src/main.ts`, `src/style.css` | Sam (Claude) | Light theme redesign, full-screen fix | 2026-12-02 |
+| infra | `.github/`, `supabase/`, `package.json`, config files | Sam (Claude) | Light theme: theme colour in index.html and manifest | 2026-12-02 |
 | docs | `docs/`, `README.md`, `CLAUDE.md`, `SETUP.md` | free | | |
