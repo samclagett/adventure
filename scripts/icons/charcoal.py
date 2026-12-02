@@ -3,7 +3,7 @@
 Called by make_app_icons.cjs:  python3 charcoal.py <mask folder> <public/icons folder>
 The mask folder holds main.png, maskable.png and small.png (black sketch on white, 1024 px).
 
-The look (Sam, 2026-12-02, option C "strong"): like a charcoal or crayon drawing. Slightly wobbly, ragged
+The look (Sam, 2026-12-02, option H): like a charcoal or crayon drawing by a practised hand. Slightly wobbly, ragged
 edges; line weight that swells and thins like hand pressure; the line gone over twice so it's a little uneven and darker where the passes overlap; and specks of
 paper showing through. A fixed random seed keeps the result the same on every run.
 """
@@ -19,13 +19,13 @@ INK = (0x13, 0x36, 0x21)  # the app's icon green (was the icon background before
 PAPER = (255, 255, 255)
 SEED = 5
 
-# Strength of the charcoal effect. Option C from the mockup Sam picked from.
-WOBBLE = 2.5  # how far edges wander, in mask pixels
-SOFT = 4.0  # edge softness before the grain bites into it
-GRAIN = 1.9  # how much paper tooth shows
-OFFSET = 3.0  # how far the second pass of the line sits from the first
-OPACITY = 0.85  # one pass of charcoal; overlaps get darker
-WEIGHT = 3  # how much line weight swells and thins along a line, in mask pixels (Sam picked D, 2026-12-02)
+# Strength of the charcoal effect: option H (crisp edges with clear line weight variation).
+WOBBLE = 1.3  # how far edges wander, in mask pixels
+SOFT = 3.0  # edge softness before the grain bites into it
+GRAIN = 1.0  # how much paper tooth shows
+OFFSET = 1.5  # how far the second pass of the line sits from the first
+OPACITY = 0.92  # one pass of charcoal; overlaps get darker
+WEIGHT = 3.5  # how much line weight swells and thins along a line, in mask pixels
 
 
 def charcoal(mask: np.ndarray, rng: np.random.Generator) -> np.ndarray:
@@ -64,7 +64,7 @@ def charcoal(mask: np.ndarray, rng: np.random.Generator) -> np.ndarray:
         im = Image.fromarray((a * 255).astype(np.uint8)).filter(f(2 * abs(r) + 1))
         return np.asarray(im, dtype=np.float32) / 255
     if WEIGHT > 0:
-        thick, thin = grow(mask, int(WEIGHT * 1.6 * k)), grow(mask, -int(WEIGHT * k))
+        thick, thin = grow(mask, int(WEIGHT * 0.9 * k)), grow(mask, -int(WEIGHT * k))
         press = np.clip(noise(4, 6, 6) * 1.1, -1, 1)
         mask = np.where(press > 0, mask + (thick - mask) * press, mask + (thin - mask) * -press)
 
