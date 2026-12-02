@@ -4,27 +4,25 @@
 /* Top of the list: title and the Add button (a primary button, paper and ink), clear of the close button. */
 .hl-head { display: flex; align-items: center; gap: 10px; margin-right: 44px; }
 .hl-head h2 { flex: 1; margin: 0 !important; }
-.hl-add { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 14px 6px 10px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer; }
+.hl-add { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 14px 6px 10px; border: none; border-radius: 999px; background: var(--sel); color: var(--on-sel); font-weight: 500; cursor: pointer; }
 .hl-add .hl-icon { width: 18px; height: 18px; }
 
 .hl-filter-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 0.85rem; }
 .hl-link { font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--accent); background: none; border: none; padding: 4px 0; cursor: pointer; }
 .hl-filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-.hl-filter-grid .hl-chip { width: 100%; border-radius: var(--r-m); padding: 6px 10px; min-height: 44px; min-width: 0; gap: 8px; font-size: 0.88rem; line-height: 1.2; background: var(--field); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hl-filter-grid .hl-chip { width: 100%; border-radius: var(--r-m); padding: 6px 10px; min-height: 44px; min-width: 0; gap: 8px; font-size: 0.88rem; line-height: 1.2; background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .hl-filter-grid .hl-chip > span:first-of-type { flex: 1; text-align: left; white-space: normal; min-width: 0; }
-.hl-filter-grid .hl-chip.on { background: var(--paper); }
+.hl-filter-grid .hl-chip.on { background: var(--sel); }
 .hl-filter-grid .hl-chip .hl-icon-sketch { width: 26px; height: 26px; margin: -4px 0; }
-.hl-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--muted); display: inline-grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
-.hl-chip.on .hl-check { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.hl-check { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); display: inline-grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+.hl-chip.on .hl-check { background: var(--on-sel); border-color: var(--on-sel); color: var(--sel); }
 
 .hl-chip {
   flex: none;
   font: inherit;
   font-size: 0.85rem;
   color: var(--text);
-  background: var(--panel);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--panel-solid);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 6px 12px 6px 9px;
@@ -39,8 +37,10 @@
 .hl-chip .hl-icon-sketch { width: 22px; height: 22px; margin: -3px 0; }
 .hl-chip small { color: var(--muted); margin-left: 2px; }
 .hl-chip.empty { opacity: 0.6; }
-.hl-chip.on { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 600; opacity: 1; }
-.hl-chip.on small { color: var(--ink); opacity: 0.6; }
+.hl-chip.on { background: var(--sel); color: var(--on-sel); border-color: var(--sel); font-weight: 500; opacity: 1; }
+.hl-chip.on small { color: var(--on-sel); opacity: 0.6; }
+/* Sam's sketch icons are ink; on a selected (near-black) chip they sit in a small paper disc so they still read. */
+.hl-chip.on .hl-icon-sketch { background: var(--paper); color: var(--ink); border-radius: 50%; }
 
 /* Name beside each pin, only while a category filter is on and you're zoomed in a bit (pins.ts). */
 .hl-pin-name {
@@ -55,10 +55,11 @@
   white-space: nowrap;
   padding: 2px 7px;
   border-radius: 7px;
-  background: rgba(14, 26, 18, 0.78);
+  background: rgba(251, 251, 249, 0.94);
   color: var(--text);
+  box-shadow: 0 1px 4px rgba(28, 32, 29, 0.18);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   pointer-events: none;
 }
 .hl-show-names.hl-names-zoom .hl-pin-name { display: block; }
@@ -80,7 +81,7 @@
   border-radius: 50%;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 0 0 calc(1px + 1px * var(--s)) var(--pin), 0 3px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 calc(1px + 1px * var(--s)) var(--pin), 0 3px 8px rgba(28, 32, 29, 0.22);
   display: grid;
   place-items: center;
 }
@@ -113,9 +114,9 @@
   color: var(--ink);
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px rgba(241, 235, 223, 0.35), 0 3px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 5px rgba(253, 253, 251, 0.55), 0 3px 8px rgba(28, 32, 29, 0.22);
   cursor: pointer;
 }
 /* The activities inside a group, as small ink icons after the count. */
@@ -127,13 +128,13 @@
 .hl-pin[data-v='go'] .hl-pin-shape { --pin: var(--go); }
 .hl-pin[data-v='mar'] .hl-pin-shape { --pin: var(--mar); }
 .hl-pin[data-v='skip'] .hl-pin-shape { --pin: var(--skip); }
-.hl-pin[data-v] .hl-pin-shape { box-shadow: 0 0 0 calc(1.5px + 1.5px * var(--s)) var(--pin), 0 3px 8px rgba(0, 0, 0, 0.45); }
-.hl-group[data-v='go'] { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--go), 0 3px 8px rgba(0, 0, 0, 0.45); }
-.hl-group[data-v='mar'] { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--mar), 0 3px 8px rgba(0, 0, 0, 0.45); }
+.hl-pin[data-v] .hl-pin-shape { box-shadow: 0 0 0 calc(1.5px + 1.5px * var(--s)) var(--pin), 0 3px 8px rgba(28, 32, 29, 0.22); }
+.hl-group[data-v='go'] { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 4px var(--go), 0 3px 8px rgba(28, 32, 29, 0.22); }
+.hl-group[data-v='mar'] { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 4px var(--mar), 0 3px 8px rgba(28, 32, 29, 0.22); }
 
 /* The pin being placed stays full size so it's easy to drag. */
 .hl-pin-draft { --s: 1; }
-.hl-pin-draft .hl-pin-shape { width: 50px; height: 50px; box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--paper), 0 3px 10px rgba(0, 0, 0, 0.5); animation: hl-bob 1.2s ease-in-out infinite alternate; }
+.hl-pin-draft .hl-pin-shape { width: 50px; height: 50px; box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--paper), 0 3px 10px rgba(28, 32, 29, 0.25); animation: hl-bob 1.2s ease-in-out infinite alternate; }
 .hl-pin-draft .hl-pin-shape::after { box-shadow: 2px 2px 0 1px var(--ink); }
 .hl-pin-draft .hl-icon { width: 38px; height: 38px; }
 @keyframes hl-bob { to { translate: 0 -6px; } }
@@ -150,9 +151,10 @@
   display: flex;
   flex-direction: column;
   background: var(--panel-solid);
-  border-top: 1px solid var(--border);
-  border-radius: var(--r-l) 18px 0 0;
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  background-image: var(--sheet-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--r-l) var(--r-l) 0 0;
+  box-shadow: var(--shadow-up);
   font-size: 0.95rem;
 }
 @media (min-width: 700px) {
@@ -166,8 +168,8 @@
   overscroll-behavior: contain;
   padding: 0 16px 16px;
 }
-.hl-sheet h2 { margin: 0 40px 8px 0; font-size: 1.2rem; }
-.hl-sheet h3 { margin: 18px 0 6px; font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+.hl-sheet h2 { margin: 0 40px 8px 0; font-size: 1.6rem; }
+.hl-sheet h3 { margin: 20px 0 8px; font-size: 0.78rem; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; }
 .hl-sheet p { margin: 6px 0; line-height: 1.4; }
 .hl-sheet a { color: var(--accent); word-break: break-word; }
 .hl-muted { color: var(--muted); font-size: 0.88rem; }
@@ -180,9 +182,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: none;
+  border: 1px solid var(--border);
   font: inherit;
-  background: var(--raised);
+  background: var(--paper);
   color: var(--text);
   cursor: pointer;
   z-index: 1;
@@ -196,18 +198,17 @@
   width: 100%;
   text-align: left;
   color: var(--text);
-  background: var(--field);
+  background: var(--paper);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--pin, var(--muted));
   border-radius: var(--r-m);
   padding: 10px 12px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   cursor: pointer;
   min-height: 48px;
 }
 .hl-row > span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .hl-row small { color: var(--muted); font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hl-row-icon { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; }
+.hl-row-icon { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 1px var(--pin, var(--border)); }
 
 .hl-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
 .hl-cat-grid button {
@@ -216,21 +217,21 @@
   gap: 10px;
   text-align: left;
   color: var(--text);
-  background: var(--field);
+  background: var(--paper);
   border: 1px solid var(--border);
   border-radius: var(--r-m);
   padding: 12px;
   min-height: 52px;
   cursor: pointer;
 }
-.hl-cat-grid .hl-icon { width: 40px; height: 40px; padding: 2px; border-radius: 50%; background: var(--paper); color: var(--ink); }
+.hl-cat-grid .hl-icon { width: 40px; height: 40px; padding: 2px; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
 
-.hl-cat-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2px var(--pin); font-weight: 600; font-size: 0.85rem; border-radius: 999px; padding: 4px 10px; margin-bottom: 8px; }
+.hl-cat-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--pin); font-weight: 500; font-size: 0.85rem; border-radius: 999px; padding: 4px 10px; margin-bottom: 8px; }
 
 .hl-cat-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 0 -16px 8px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
 .hl-cat-row::-webkit-scrollbar { display: none; }
-.hl-cat-row .hl-chip { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--field); }
-.hl-cat-row .hl-chip.on { background: var(--paper); }
+.hl-cat-row .hl-chip { background: var(--paper); }
+.hl-cat-row .hl-chip.on { background: var(--sel); }
 
 .hl-field { display: grid; gap: 6px; margin-top: 12px; color: var(--muted); font-size: 0.88rem; }
 .hl-sheet input,
@@ -241,7 +242,7 @@
   padding: 10px 12px;
   border-radius: var(--r-s);
   border: 1px solid var(--border);
-  background: var(--field);
+  background: var(--paper);
   color: var(--text);
 }
 .hl-sheet textarea { resize: vertical; }
@@ -255,9 +256,9 @@
 .hl-sheet h3 .hl-icon { width: 18px; height: 18px; }
 .hl-where button { margin-left: auto; background: none; border: none; color: var(--warn); cursor: pointer; padding: 4px; }
 
-.hl-tabs { display: flex; gap: 4px; margin-top: 8px; background: var(--field); border-radius: var(--r-m); padding: 4px; }
-.hl-tabs button { flex: 1; border: none; background: none; color: var(--muted); border-radius: 9px; padding: 8px 4px; min-height: 38px; cursor: pointer; font-size: 0.85rem; }
-.hl-tabs button.on { background: var(--paper); color: var(--ink); font-weight: 600; }
+.hl-tabs { display: flex; gap: 4px; margin-top: 8px; background: var(--raised); border-radius: 999px; padding: 4px; }
+.hl-tabs button { flex: 1; border: none; background: none; color: var(--muted); border-radius: 999px; padding: 8px 4px; min-height: 38px; cursor: pointer; font-size: 0.85rem; }
+.hl-tabs button.on { background: var(--paper); color: var(--ink); font-weight: 500; box-shadow: 0 1px 3px rgba(28, 32, 29, 0.12); }
 .hl-tabpanel { margin-top: 8px; }
 .hl-search,
 .hl-link { display: flex; gap: 6px; }
@@ -266,9 +267,9 @@
 .hl-wide,
 .hl-actions button {
   border: 1px solid var(--border);
-  background: var(--raised);
+  background: var(--paper);
   color: var(--text);
-  border-radius: var(--r-s);
+  border-radius: 999px;
   padding: 10px 14px;
   min-height: 44px;
   cursor: pointer;
@@ -278,7 +279,7 @@
 
 .hl-actions { display: flex; gap: 8px; margin-top: 16px; }
 .hl-actions button { flex: 1; }
-.hl-actions .hl-primary { background: var(--paper); color: var(--ink); border: none; font-weight: 600; }
+.hl-actions .hl-primary { background: var(--sel); color: var(--on-sel); border: none; font-weight: 500; }
 .hl-actions .hl-danger { background: none; color: var(--warn); border-color: color-mix(in srgb, var(--warn) 50%, transparent); }
 .hl-actions button:disabled { opacity: 0.6; }
 
@@ -294,12 +295,13 @@
   align-items: center;
   padding: 10px 12px;
   background: var(--panel-solid);
-  border: 1px solid var(--paper);
+  border: 1px solid var(--border);
   border-radius: var(--r-m);
+  box-shadow: var(--shadow);
   font-size: 0.92rem;
 }
 .hl-banner span { flex: 1; }
-.hl-banner button { font: inherit; border: none; background: var(--raised); color: var(--text); border-radius: var(--r-s); padding: 10px 14px; cursor: pointer; }
+.hl-banner button { font: inherit; border: none; background: var(--sel); color: var(--on-sel); border-radius: 999px; padding: 10px 14px; cursor: pointer; }
 
 /* `display` rules above would otherwise override the hidden attribute. */
 .hl-sheet[hidden],
@@ -311,21 +313,21 @@
 
 /* "Beach faces" compass buttons on the surf spot form. */
 .hl-facing { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
-.hl-facing button { font: inherit; font-size: 0.85rem; min-width: 44px; min-height: 36px; color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
-.hl-facing button.on { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 600; }
+.hl-facing button { font: inherit; font-size: 0.85rem; min-width: 44px; min-height: 36px; color: var(--text); background: var(--paper); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.hl-facing button.on { background: var(--sel); color: var(--on-sel); border-color: var(--sel); font-weight: 500; }
 .hl-field small { color: var(--muted); font-weight: 400; }
 
 /* Place card (openCard in index.ts). The top part (.hl-peek) is what shows when the card is pulled down. */
 .hl-card-head { display: flex; align-items: center; gap: 12px; margin-right: 44px; }
 .hl-card-head h2 { margin: 0 !important; line-height: 1.15; }
 .hl-card-head small { color: var(--muted); font-size: 0.85rem; }
-.hl-card-icon { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 2px var(--pin); }
+.hl-card-icon { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 1.5px var(--pin); }
 .hl-card-icon .hl-icon-sketch { width: 42px; height: 42px; }
 .hl-card-summary { margin-top: 12px; min-height: 30px; }
 .hl-card-summary:empty { display: none; }
 .hl-card-buttons { display: flex; gap: 8px; margin-top: 12px; }
-.hl-card-btn { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 8px 6px; white-space: nowrap; border-radius: var(--r-m); border: 1px solid var(--border); background: var(--raised); color: var(--text) !important; font-weight: 600; font-size: 0.86rem; text-decoration: none; cursor: pointer; }
-.hl-card-btn.hl-primary { background: var(--paper); color: var(--ink) !important; border-color: var(--paper); }
+.hl-card-btn { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 8px 6px; white-space: nowrap; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); color: var(--text) !important; font-weight: 500; font-size: 0.86rem; text-decoration: none; cursor: pointer; }
+.hl-card-btn.hl-primary { background: var(--sel); color: var(--on-sel) !important; border-color: var(--sel); }
 .hl-card-btn .hl-icon { width: 18px; height: 18px; flex: none; }
 .hl-card-btn.hl-primary { flex: 1.3; }
 .hl-peek + * { margin-top: 20px; }
@@ -347,5 +349,5 @@
 .hl-photo-preview { width: 56px; height: 56px; flex: none; border-radius: var(--r-s); background: var(--raised) center / cover no-repeat; }
 .hl-photo-big { margin-top: 12px; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-m); background: var(--raised) center / cover no-repeat; }
 /* "Other states" divider between the NSW area groups and the by-category groups (areas.ts). */
-.hl-eyebrow { margin: 18px 0 -4px; color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.hl-eyebrow { margin: 18px 0 -4px; color: var(--muted); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
 .hl-back { width: 36px; height: 36px; margin-left: -8px; font-size: 1.6rem; line-height: 1; color: var(--text); background: none; border: none; cursor: pointer; }

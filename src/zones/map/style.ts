@@ -40,21 +40,21 @@ const SATELLITE_ATTRIBUTION =
   '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a> (Contains modified Copernicus Sentinel data 2020)';
 
 export const COLORS = {
-  ocean: '#0a2a3d',
+  ocean: '#a9c2ca',
   river: '#4b93bb',
-  riverLabel: '#e6f4fa',
-  label: '#fffaf0',
+  riverLabel: '#2f5f78',
+  label: '#1c201d',
   park: '#3f6f45',
-  parkLabel: '#dcecd2',
+  parkLabel: '#3c5a3a',
   beach: '#eadcb4',
   /** A soft, see-through glow behind labels so they read on any terrain, without a heavy outline. */
-  halo: 'rgba(11, 26, 36, 0.55)',
-  ghost: '#08141c',
+  halo: 'rgba(251, 251, 249, 0.85)',
+  ghost: '#eceee8',
   outline: '#ffffff',
   activeGlow: '#6fc3b2',
   /** Crisp look: the sea and the shoreline. */
-  sea: '#0b4867',
-  shore: '#eef6f2',
+  sea: '#a7c0c9',
+  shore: '#ffffff',
 };
 
 /**
@@ -72,12 +72,12 @@ export type Look = 'classic' | 'crisp';
  */
 const RELIEF_CLASSIC = [
   'interpolate', ['linear'], ['elevation'],
-  -4000, '#0a2433',
-  -200, '#12374c',
-  -20, '#2a6378',
-  -1, '#4f8d99',
+  -4000, '#8eaab5',
+  -200, '#a3bdc6',
+  -20, '#b7ced4',
+  -1, '#c3d6da',
   // Zoomed in, the elevation data often reads the sea as exactly 0 m: keep that water-coloured.
-  0, '#3f7f8f',
+  0, '#bcd1d6',
   1, '#d5dbbd',
   50, '#c3d0a4',
   200, '#a9be8c',
@@ -92,8 +92,8 @@ const RELIEF_CLASSIC = [
 /** Crisp look: richer greens, and sea level is land-coloured, because the vector sea now draws the water. */
 const RELIEF_CRISP = [
   'interpolate', ['linear'], ['elevation'],
-  -4000, '#0a2433',
-  -1, '#0b4867',
+  -4000, '#8eaab5',
+  -1, '#a7c0c9',
   0, '#c9d6a2',
   50, '#b3c98a',
   200, '#97b86f',
@@ -198,11 +198,11 @@ export function buildStyle(): StyleSpecification {
         paint: {
           'color-relief-color': [
             'interpolate', ['linear'], ['elevation'],
-            -4000, 'rgba(10, 36, 51, 0.85)',
-            -200, 'rgba(18, 55, 76, 0.75)',
-            -20, 'rgba(42, 99, 120, 0.4)',
-            -0.5, 'rgba(79, 141, 153, 0.15)',
-            0, 'rgba(63, 127, 143, 0.3)',
+            -4000, 'rgba(142, 170, 181, 0.9)',
+            -200, 'rgba(163, 189, 198, 0.85)',
+            -20, 'rgba(183, 206, 212, 0.6)',
+            -0.5, 'rgba(195, 214, 218, 0.3)',
+            0, 'rgba(188, 209, 214, 0.4)',
             1, 'rgba(0, 0, 0, 0)',
           ],
         },
@@ -226,9 +226,9 @@ export function buildStyle(): StyleSpecification {
         paint: {
           'color-relief-color': [
             'interpolate', ['linear'], ['elevation'],
-            -4000, 'rgba(3, 22, 38, 0.65)',
-            -1000, 'rgba(5, 30, 50, 0.5)',
-            -200, 'rgba(8, 44, 70, 0.25)',
+            -4000, 'rgba(70, 104, 120, 0.35)',
+            -1000, 'rgba(80, 112, 128, 0.25)',
+            -200, 'rgba(90, 120, 135, 0.12)',
             -60, 'rgba(0, 0, 0, 0)',
           ],
         },
@@ -352,7 +352,7 @@ export function buildStyle(): StyleSpecification {
           'text-letter-spacing': 0.04,
           'text-max-angle': 70,
         },
-        paint: { 'text-color': COLORS.riverLabel, 'text-halo-color': 'rgba(8, 40, 60, 0.6)', 'text-halo-width': 1.1, 'text-halo-blur': 1 },
+        paint: { 'text-color': COLORS.riverLabel, 'text-halo-color': 'rgba(251, 251, 249, 0.8)', 'text-halo-width': 1.1, 'text-halo-blur': 1 },
       },
       {
         id: 'park-labels',
@@ -367,7 +367,7 @@ export function buildStyle(): StyleSpecification {
           // Bigger parks win when names would collide.
           'symbol-sort-key': ['-', 10, ['get', 'area']],
         },
-        paint: { 'text-color': COLORS.parkLabel, 'text-halo-color': 'rgba(10, 40, 24, 0.6)', 'text-halo-width': 1.1, 'text-halo-blur': 1 },
+        paint: { 'text-color': COLORS.parkLabel, 'text-halo-color': 'rgba(251, 251, 249, 0.8)', 'text-halo-width': 1.1, 'text-halo-blur': 1 },
       },
       {
         id: 'beach-labels',
@@ -384,7 +384,7 @@ export function buildStyle(): StyleSpecification {
           // Bigger beaches win when labels would overlap.
           'symbol-sort-key': ['-', 0, ['get', 'area']],
         },
-        paint: { 'text-color': COLORS.beach, 'text-halo-color': COLORS.halo, 'text-halo-width': 1.1, 'text-halo-blur': 1 },
+        paint: { 'text-color': '#7d6436', 'text-halo-color': COLORS.halo, 'text-halo-width': 1.1, 'text-halo-blur': 1 },
       },
       {
         id: 'place-dots',
@@ -395,7 +395,7 @@ export function buildStyle(): StyleSpecification {
         paint: {
           'circle-radius': ['case', ['get', 'capital'], 4.5, 3],
           'circle-color': COLORS.label,
-          'circle-stroke-color': '#0b1a24',
+          'circle-stroke-color': '#ffffff',
           'circle-stroke-width': 1.5,
         },
       },

@@ -3,7 +3,7 @@
 .sr-text { flex: 1; min-width: 0; }
 .sr-text b { font-weight: 700; margin-right: 2px; }
 .sr-text small { display: block; color: var(--muted); font-size: 0.72rem; }
-.sr-btn { flex: none; padding: 6px 10px; min-height: 32px; font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.sr-btn { flex: none; padding: 6px 10px; min-height: 32px; font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--text); background: var(--paper); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
 
 .sr-body { padding: 0 16px 6px; }
 .sr-body p { margin: 0 0 8px; }
@@ -15,11 +15,11 @@
 .sr-bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .sr-surface { display: flex; gap: 6px; margin-top: 10px; }
 .sr-bands button,
-.sr-surface button { font: inherit; font-size: 0.82rem; min-height: 40px; padding: 6px 4px; color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: var(--r-s); cursor: pointer; }
+.sr-surface button { font: inherit; font-size: 0.82rem; min-height: 40px; padding: 6px 4px; color: var(--text); background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-s); cursor: pointer; }
 .sr-surface button { flex: 1; }
 .sr-bands button.on,
-.sr-surface button.on { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 600; }
-.sr-save { width: 100%; margin-top: 12px; min-height: 44px; font: inherit; font-weight: 600; color: var(--ink); background: var(--paper); border: none; border-radius: var(--r-m); cursor: pointer; }
+.sr-surface button.on { background: var(--sel); color: var(--on-sel); border-color: var(--sel); font-weight: 500; }
+.sr-save { width: 100%; margin-top: 12px; min-height: 44px; font: inherit; font-weight: 500; color: var(--on-sel); background: var(--sel); border: none; border-radius: 999px; cursor: pointer; }
 .sr-save:disabled { opacity: 0.45; cursor: default; }
 .sr-msg { margin-top: 6px !important; min-height: 1.2em; }
 .sr-history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.85rem; }
