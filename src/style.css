@@ -20,6 +20,8 @@
   --bg: #f1f2ee;
   --panel: rgba(251, 251, 249, 0.96);
   --panel-solid: #fbfbf9;
+  /* Floating buttons over the map: white, a little see-through (Sam, 2026-12-02). */
+  --float: rgba(253, 253, 251, 0.8);
   --field: #f1f3ee;
   --raised: #e9ece5;
   --text: #1c201d;
@@ -127,8 +129,9 @@ html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
 .account {
   position: absolute;
   z-index: 2;
-  /* Solid, not frosted: a backdrop blur smeared the map into the buttons and made them look out of focus. */
-  background: var(--panel-solid);
+  /* Lightly see-through, but not frosted: a backdrop blur smeared the map into the buttons and made them
+     look out of focus. Menus that open (.account[open]) go solid so their text stays easy to read. */
+  background: var(--float);
   border: 1px solid rgba(28, 32, 29, 0.06);
   border-radius: 999px;
   box-shadow: var(--shadow);

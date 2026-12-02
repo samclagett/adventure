@@ -36,7 +36,7 @@
   gap: 4px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: var(--panel);
+  background: var(--float);
   color: var(--text);
   font-size: 12px;
   line-height: 18px;
@@ -52,7 +52,7 @@
   gap: 2px;
   padding: 2px;
   border-radius: 999px;
-  background: var(--panel);
+  background: var(--float);
   box-shadow: 0 1px 4px rgba(28, 32, 29, 0.15);
 }
 .spot-time button {
