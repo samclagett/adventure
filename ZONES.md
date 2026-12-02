@@ -23,5 +23,5 @@ A claim older than 7 days with no activity can be taken over after a message to 
 | campsites | `src/zones/campsites/`, `scripts/campsites/` | free | | |
 | spot | `src/zones/spot/` | free | | |
 | shared | `src/zones/shared/`, `src/main.ts`, `src/style.css` | free | | |
-| infra | `.github/`, `supabase/`, `package.json`, config files | free | | |
+| infra | `.github/`, `supabase/`, `package.json`, config files | Sam (Claude) | Charcoal app icon, green on white | 2026-12-02 |
 | docs | `docs/`, `README.md`, `CLAUDE.md`, `SETUP.md` | free | | |
