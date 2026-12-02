@@ -9,9 +9,10 @@
   display: flex;
   flex-direction: column;
   background: var(--panel-solid);
-  border-top: 1px solid var(--border);
-  border-radius: var(--r-l) 18px 0 0;
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  background-image: var(--sheet-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--r-l) var(--r-l) 0 0;
+  box-shadow: var(--shadow-up);
   font-size: 0.95rem;
 }
 .cs-sheet[hidden] { display: none; }
@@ -19,44 +20,46 @@
   .cs-sheet { left: 12px; right: auto; bottom: calc(var(--tabbar-h) + 12px); width: 400px; max-height: calc(100% - var(--tabbar-h) - 24px); border-radius: var(--r-l); border: 1px solid var(--border); }
 }
 .cs-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 16px 16px; }
-.cs-sheet h2 { margin: 0 40px 10px 0; font-size: 1.2rem; }
+.cs-sheet h2 { margin: 0 40px 12px 0; font-size: 1.6rem; }
 .cs-sheet p { margin: 8px 0; line-height: 1.4; }
 .cs-sheet a { color: var(--accent); }
-.cs-close { position: absolute; z-index: 1; top: 14px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: none; font: inherit; background: var(--raised); color: var(--text); cursor: pointer; }
+.cs-close { position: absolute; z-index: 1; top: 14px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); font: inherit; background: var(--paper); color: var(--text); cursor: pointer; }
 .cs-muted { color: var(--muted); font-size: 0.88rem; }
 .cs-warn { color: var(--warn); font-size: 0.88rem; }
 .cs-foot { margin-top: 14px; }
 
 .cs-windows { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; }
 .cs-windows::-webkit-scrollbar { display: none; }
-.cs-windows button { flex: none; font: inherit; font-size: 0.85rem; color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
-.cs-windows button.on { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 600; }
+.cs-windows button { flex: none; font: inherit; font-size: 0.85rem; color: var(--text); background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.cs-windows button.on { background: var(--sel); color: var(--on-sel); border-color: var(--sel); font-weight: 500; }
 
-.cs-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; background: var(--field); border: 1px solid var(--border); border-left: 4px solid var(--muted); border-radius: var(--r-m); padding: 10px 12px; margin-bottom: 6px; }
-.cs-row.cs-has-free { border-left-color: var(--cd-go); }
-.cs-name { font: inherit; font-weight: 600; text-align: left; color: var(--text); background: none; border: none; padding: 0; cursor: pointer; }
-.cs-book { font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 1px solid var(--accent); border-radius: 999px; padding: 4px 12px; }
+.cs-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-m); padding: 14px 16px; margin-bottom: 8px; }
+/* A small rating dot before the name: sage when there's a free night, hollow when full. */
+.cs-name::before { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--muted); vertical-align: middle; }
+.cs-has-free .cs-name::before { background: var(--cd-go); box-shadow: none; }
+.cs-name { font: inherit; font-weight: 500; text-align: left; color: var(--text); background: none; border: none; padding: 0; cursor: pointer; }
+.cs-sheet .cs-book { font-size: 0.82rem; font-weight: 500; text-decoration: none; color: var(--text); border: 1px solid var(--ink); border-radius: 999px; padding: 5px 16px; }
 .cs-status { grid-column: 1 / -1; }
 .cs-nights { display: flex; flex-wrap: wrap; gap: 4px; }
-.cs-night { font-size: 0.8rem; background: rgba(143, 166, 107, 0.2); color: #c9dbae; border-radius: 6px; padding: 2px 7px; }
+.cs-night { font-size: 0.8rem; background: color-mix(in srgb, var(--go) 22%, transparent); color: var(--go-text); border-radius: 6px; padding: 2px 7px; }
 .cs-full { color: var(--muted); font-size: 0.88rem; }
 .cs-nights .cs-muted { align-self: center; margin-left: 2px; }
 
 /* Week calendar (Next week / Next 2 weeks): Monday to Sunday, weekend columns shaded. */
 .cs-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 4px; }
 .cs-dow { font-size: 0.7rem; color: var(--muted); text-align: center; padding-bottom: 1px; }
-.cs-dow.cs-we { color: #c9dbae; font-weight: 600; }
+.cs-dow.cs-we { color: var(--go-text); font-weight: 600; }
 .cs-day { height: 28px; border-radius: 6px; display: grid; place-items: center; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.cs-day.cs-we { background: rgba(232, 241, 245, 0.07); }
+.cs-day.cs-we { background: rgba(28, 32, 29, 0.04); }
 .cs-day.cs-pad { background: none; }
-.cs-day.cs-pad.cs-we { background: rgba(232, 241, 245, 0.03); }
+.cs-day.cs-pad.cs-we { background: rgba(28, 32, 29, 0.02); }
 .cs-day.cs-booked { color: var(--muted); opacity: 0.7; text-decoration: line-through; text-decoration-color: rgba(143, 169, 184, 0.5); }
-.cs-day.cs-free { background: rgba(143, 166, 107, 0.35); color: #e4f0d2; font-weight: 600; }
-.cs-day.cs-free.cs-we { background: var(--cd-go); color: #142012; box-shadow: inset 0 0 0 1px #c9dbae; }
+.cs-day.cs-free { background: color-mix(in srgb, var(--go) 30%, transparent); color: var(--go-text); font-weight: 600; }
+.cs-day.cs-free.cs-we { background: var(--cd-go); color: #fff; }
 .cs-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 0.8rem; color: var(--muted); }
 .cs-key { width: 14px; height: 14px; border-radius: 4px; display: inline-block; margin-left: 6px; }
 .cs-key:first-child { margin-left: 0; }
-.cs-key.cs-free { background: rgba(143, 166, 107, 0.35); }
+.cs-key.cs-free { background: color-mix(in srgb, var(--go) 30%, transparent); }
 .cs-key.cs-booked { background: none; border: 1px solid var(--border); }
-.cs-key.cs-we-key { background: rgba(232, 241, 245, 0.12); }
+.cs-key.cs-we-key { background: rgba(28, 32, 29, 0.06); }
 

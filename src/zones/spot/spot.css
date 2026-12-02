@@ -40,10 +40,9 @@
   color: var(--text);
   font-size: 12px;
   line-height: 18px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 1px 4px rgba(28, 32, 29, 0.15);
 }
-.spot-chip .spot-arrow { width: 14px; height: 14px; color: var(--paper); }
+.spot-chip .spot-arrow { width: 14px; height: 14px; color: var(--rain-text); }
 .spot-time {
   position: absolute;
   left: 8px;
@@ -54,8 +53,7 @@
   padding: 2px;
   border-radius: 999px;
   background: var(--panel);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 1px 4px rgba(28, 32, 29, 0.15);
 }
 .spot-time button {
   width: 30px;

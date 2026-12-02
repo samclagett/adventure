@@ -1,48 +1,66 @@
 /*
- * Design system (Nov 2026). Every screen uses these tokens; zone CSS should not invent its own colours.
- * - Surfaces are dark forest green (Sam, 2026-11-26; was navy); text is near white; `--muted` is for secondary text.
- * - "Paper and ink" (the pin look) is the one highlight: primary buttons and anything selected are paper with ink text.
- * - `--accent` (a soft teal) is only for small touches: links, the status dot, sliders and switches.
+ * Design system (Dec 2026, "light and airy"; was dark green). Every screen uses these tokens; zone CSS
+ * should not invent its own colours.
+ * - Surfaces are off-white with a soft sage cast; text is near black; `--muted` is for secondary text.
+ *   Sheets fade from pale sage (`--sage`) at the top into white, like the reference Sam picked.
+ * - Primary buttons and anything selected are near-black pills with white text (`--sel` / `--on-sel`).
+ * - Category icons are ink on a white "paper" disc with a hairline ring, like the pins. Category colours
+ *   are only thin rings and edges.
+ * - Lines are hairlines (`--border`), shadows are soft and low (`--shadow`). No frosted-glass blur:
+ *   floating controls are solid so they stay crisp over the map.
+ * - `--accent` (deep sage) is only for small touches: links, the status dot, sliders and switches.
+ * - Ratings: `--go` / `--mar` / `--skip` for fills, rings and edges; `--go-text` etc. for words on light.
  * - Weather: the hour-by-hour chart colours sun `--sun` and rain `--rain`; nothing else uses them.
- * - Category icons are always ink on a paper disc, like the pins. Category colours are only thin rings and edges.
- * - Corners: --r-s for inputs and small buttons, --r-m for buttons and rows, --r-l for sheets. Pills are 999px.
- * - Type: Inter for everything, Barlow Semi Condensed for headings.
+ * - Corners: --r-s for inputs and small buttons, --r-m for rows and cards, --r-l for sheets. Pills are 999px.
+ * - Type: Inter only. Big headings and numbers are Light (300); labels are small and muted.
  * - Layout: the tab bar (shared/tabs.ts) is always at the bottom. Sheets and bottom controls sit above it
  *   with `bottom: var(--tabbar-h)`; the tab bar already keeps clear of the iPhone home bar.
  */
 :root {
-  --bg: #0e1a12;
-  --panel: rgba(14, 26, 18, 0.86);
-  --panel-solid: #15261b;
-  --field: #101f15;
-  --raised: #1f3527;
-  --text: #e8efea;
-  --muted: #91a697;
-  --accent: #6fc3b2;
-  --on-accent: #082321;
-  --warn: #e2b85c;
-  --border: #253d2d;
-  /* Condition ratings, muted: green Go, orange Marginal, red Skip. Used for rings, edges and pills only. */
-  --go: #8fa66b;
-  --mar: #d0a052;
-  --skip: #b86a5c;
+  --bg: #f1f2ee;
+  --panel: rgba(251, 251, 249, 0.96);
+  --panel-solid: #fbfbf9;
+  --field: #f1f3ee;
+  --raised: #e9ece5;
+  --text: #1c201d;
+  --muted: #7c847d;
+  --accent: #5f7f63;
+  --on-accent: #ffffff;
+  --warn: #a8742a;
+  --border: #e1e4dc;
+  --sage: #e3eadf;
+  --sage-deep: #cfdbc9;
+  /* Condition ratings, muted: green Go, orange Marginal, red Skip. Fills, rings, edges; -text for words. */
+  --go: #93ad80;
+  --mar: #d6aa62;
+  --skip: #c88a7b;
+  --go-text: #4c6a3c;
+  --mar-text: #8a6322;
+  --skip-text: #9a4c3e;
+  --rain-text: #3e6f99;
   /* Weather symbols in the hour-by-hour chart (Sam, 2026-11-20): yellow sun, dark blue rain. */
-  --sun: #f0c24b;
-  --rain: #3f74d8;
-  --paper: #efe9dc;
-  --ink: #1b2830;
-  --r-s: 10px;
-  --r-m: 14px;
-  --r-l: 18px;
-  --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  --tabbar-h: calc(60px + env(safe-area-inset-bottom));
+  --sun: #e9b638;
+  --rain: #4c7dcc;
+  --paper: #fdfdfb;
+  --ink: #1c201d;
+  --sel: #1c201d;
+  --on-sel: #f7f8f4;
+  --r-s: 12px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --shadow: 0 1px 2px rgba(28, 32, 29, 0.05), 0 8px 24px rgba(28, 32, 29, 0.09);
+  --shadow-up: 0 -1px 0 rgba(28, 32, 29, 0.04), 0 -12px 32px rgba(28, 32, 29, 0.08);
+  --sheet-bg: linear-gradient(180deg, var(--sage) 0, var(--panel-solid) 180px);
+  --tabbar-h: calc(64px + env(safe-area-inset-bottom));
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-family: var(--font-body);
   color: var(--text);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
-h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.01em; }
+h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; }
+h2 { font-weight: 300; }
 
 /* Bottom tab bar (shared/tabs.ts): Plan, Map, Hit list, Camps. The selected tab is a paper pill with an ink icon. */
 .tabbar {
@@ -52,7 +70,7 @@ h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.0
   right: 0;
   bottom: 0;
   height: var(--tabbar-h);
-  padding: 6px 8px env(safe-area-inset-bottom);
+  padding: 8px 12px env(safe-area-inset-bottom);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: var(--panel-solid);
@@ -65,26 +83,27 @@ h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.0
   gap: 3px;
   padding: 0;
   font: inherit;
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--muted);
   background: none;
   border: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.tab-pill { position: relative; width: 56px; height: 30px; border-radius: 999px; display: grid; place-items: center; transition: background 0.15s; }
+.tab-pill { position: relative; width: 52px; height: 32px; border-radius: 999px; display: grid; place-items: center; transition: background 0.15s; }
 .tab-icon { width: 24px; height: 24px; }
-.tabbar button.on { color: var(--text); font-weight: 600; }
-.tabbar button.on .tab-pill { background: var(--paper); color: var(--ink); }
-.tab-badge { position: absolute; top: -3px; right: 6px; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 2px var(--panel-solid); font-size: 0.68rem; font-weight: 700; line-height: 17px; text-align: center; }
-.tabbar button.on .tab-badge { background: var(--ink); color: var(--paper); }
+.tabbar button.on { color: var(--text); font-weight: 500; }
+.tabbar button.on .tab-pill { background: var(--sel); color: var(--on-sel); }
+.tab-badge { position: absolute; top: -3px; right: 6px; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--sel); color: var(--on-sel); box-shadow: 0 0 0 2px var(--panel-solid); font-size: 0.66rem; font-weight: 600; line-height: 17px; text-align: center; }
+.tabbar button.on .tab-badge { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
 .tabbar .tab-badge.tab-dot { min-width: 9px; width: 9px; height: 9px; padding: 0; top: 2px; right: 12px; background: var(--warn); }
 .tab-badge[hidden] { display: none; }
 
 /* Draggable bottom sheets (shared/sheet.ts): a grab bar at the top, and a slide when settling on a height. */
 .sheet-grab { flex: none; height: 22px; display: grid; place-items: center; cursor: grab; touch-action: none; }
-.sheet-grab::before { content: ''; width: 38px; height: 5px; border-radius: 999px; background: var(--border); }
+.sheet-grab::before { content: ''; width: 36px; height: 4px; border-radius: 999px; background: rgba(28, 32, 29, 0.14); }
 [data-drag] { touch-action: none; cursor: grab; }
 .sheet-anim { transition: height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .sheet-anim { transition: none; } }
@@ -92,6 +111,13 @@ h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.0
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
 #app { position: fixed; inset: 0; }
+/* Home screen app on iPhone: with the see-through status bar, `inset: 0` stops one status bar short of the
+   bottom of the screen and left a dark band under the tab bar. In standalone mode 100vh is the whole
+   screen, so size the app from the top instead. Safari tabs keep `inset: 0`, which clears its toolbar. */
+@media (display-mode: standalone) {
+  html, body { height: 100vh; }
+  #app { bottom: auto; height: 100vh; }
+}
 #map { position: absolute; inset: 0 0 var(--tabbar-h); }
 /* Press and hold on the map adds an adventure (hitlist), so stop iPhone's text selection and callout there. */
 #map { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -101,11 +127,11 @@ html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
 .account {
   position: absolute;
   z-index: 2;
-  background: var(--panel);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
-  border-radius: var(--r-m);
+  /* Solid, not frosted: a backdrop blur smeared the map into the buttons and made them look out of focus. */
+  background: var(--panel-solid);
+  border: 1px solid rgba(28, 32, 29, 0.06);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
 }
 
 /* Bottom bar: compact region picker and quality toggle. */
@@ -128,32 +154,32 @@ html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
   color: var(--text);
   background: transparent;
   border: none;
-  border-radius: 9px;
-  padding: 6px 10px;
+  border-radius: 999px;
+  padding: 6px 12px;
   cursor: pointer;
   min-height: 34px;
 }
-.map-controls button.active { background: var(--paper); color: var(--ink); }
+.map-controls button.active { background: var(--sel); color: var(--on-sel); }
 
 /* Account and settings: a round icon button at the top right that opens a small menu. */
 .account {
   z-index: 4;
   top: calc(env(safe-area-inset-top) + 12px);
   right: 12px;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 0.9rem;
 }
-.account summary { list-style: none; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; position: relative; color: var(--text); }
+.account summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; position: relative; color: var(--text); }
 .account summary::-webkit-details-marker { display: none; }
-.account summary .hl-icon { width: 24px; height: 24px; }
+.account summary .hl-icon { width: 22px; height: 22px; }
 .account summary .dot { position: absolute; right: 7px; bottom: 7px; box-shadow: 0 0 0 2px var(--panel-solid); }
-.account[open] { width: min(300px, calc(100vw - 24px)); border-radius: 16px; background: var(--panel-solid); }
+.account[open] { width: min(300px, calc(100vw - 24px)); border-radius: var(--r-l); background: var(--panel-solid); }
 .account[open] summary { margin-left: auto; }
 .account-body { padding: 0 14px 14px; }
-.account-body h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 8px; font-weight: 600; }
+.account-body h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 4px 0 8px; font-weight: 500; }
 .account-body h2 + * { margin-top: 0; }
 .account-body h2:not(:first-child) { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
-.account-row { font-weight: 600; margin-bottom: 4px; }
+.account-row { font-weight: 500; margin-bottom: 4px; }
 .account-body .muted { color: var(--muted); margin: 0; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
 .dot.ok { background: var(--accent); }
@@ -164,8 +190,8 @@ html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
 form { display: grid; gap: 8px; }
 input, form button { font: inherit; padding: 10px 12px; border-radius: var(--r-s); border: 1px solid var(--border); background: var(--field); color: var(--text); }
 /* Primary button: paper with ink text. */
-form button { background: var(--paper); color: var(--ink); border: none; font-weight: 600; cursor: pointer; }
-.account .secondary { font: inherit; width: 100%; padding: 10px 12px; border-radius: var(--r-s); border: 1px solid var(--border); background: var(--raised); color: var(--text); cursor: pointer; }
+form button { background: var(--sel); color: var(--on-sel); border: none; border-radius: 999px; font-weight: 500; cursor: pointer; }
+.account .secondary { font: inherit; width: 100%; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); color: var(--text); cursor: pointer; }
 
 /* MapLibre's own controls, tinted to match. */
 /* Sits under the account button. The compass only shows while the map is turned away from north. */
@@ -177,12 +203,10 @@ form button { background: var(--paper); color: var(--ink); border: none; font-we
   #map .maplibregl-ctrl-zoom-out { display: none !important; }
   #map:not(.map-rotated) .maplibregl-ctrl-top-right .maplibregl-ctrl-group { display: none; }
 }
-#map .maplibregl-ctrl-group { background: var(--panel-solid); border: 1px solid var(--border); }
+#map .maplibregl-ctrl-group { background: var(--panel-solid); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; box-shadow: var(--shadow); }
 #map .maplibregl-ctrl-group button + button { border-top-color: var(--border); }
-#map .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(0.9); }
-#map .maplibregl-ctrl-attrib { background: rgba(14, 26, 18, 0.7) !important; color: var(--muted); }
+#map .maplibregl-ctrl-attrib { background: rgba(251, 251, 249, 0.8) !important; color: var(--muted); }
 #map .maplibregl-ctrl-attrib a { color: var(--muted); }
-#map .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
 /* Map settings inside the account menu (map/controls.ts): 3D switch and mountain height. */
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
@@ -192,7 +216,7 @@ form button { background: var(--paper); color: var(--ink); border: none; font-we
 .setting-range { display: grid; gap: 4px; margin-top: 8px; }
 .setting-range span { display: block; }
 .setting-range input { width: 100%; padding: 0; border: none; background: none; accent-color: var(--accent); }
-.switch { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid var(--border); background: var(--field); position: relative; cursor: pointer; transition: background 0.15s; }
-.switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: transform 0.15s, background 0.15s; }
+.switch { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid var(--border); background: var(--raised); position: relative; cursor: pointer; transition: background 0.15s; }
+.switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(28, 32, 29, 0.25); transition: transform 0.15s, background 0.15s; }
 .switch:checked { background: var(--accent); border-color: var(--accent); }
 .switch:checked::after { transform: translateX(18px); background: var(--on-accent); }

@@ -90,7 +90,7 @@ export function createMap(container: HTMLElement, quality: Quality): AdventureMa
       });
     } else {
       map.setTerrain(null);
-      map.setSky({ 'sky-color': '#0d1c12', 'horizon-color': '#0d1c12', 'fog-color': '#0d1c12' });
+      map.setSky({ 'sky-color': '#f1f2ee', 'horizon-color': '#f1f2ee', 'fog-color': '#f1f2ee' });
     }
     map.setPixelRatio(q === 'light' ? 1 : window.devicePixelRatio);
     applyShading();
