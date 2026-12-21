@@ -19,10 +19,10 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-# Latest River Heights bulletins: NSW regions, then Victoria's river height bulletins. IDV60143-IDV60146 add
-# Gippsland and the south, including the Snowy River at McKillops Bridge (East Gippsland).
+# Latest River Heights bulletins: NSW regions, then Victoria's river height bulletins. IDV60078 is East Gippsland,
+# for the Snowy River at McKillops Bridge.
 BULLETINS = ["IDN60140", "IDN60141", "IDN60143", "IDN60144", "IDN60145", "IDN60146", "IDN60147", "IDN60148",
-             "IDV60143", "IDV60144", "IDV60145", "IDV60146",
+             "IDV60078",
              "IDV60147", "IDV60148", "IDV60149", "IDV60150", "IDV60151"]
 URL = "https://www.bom.gov.au/cgi-bin/wrap_fwo.pl?{}.html"
 UA = "Mozilla/5.0 (adventure-app, personal trip planner; a few requests every 3 hours)"
@@ -83,7 +83,11 @@ def main() -> int:
     gauges: dict = {}
     for b in BULLETINS:
         try:
-            found = parse(get(URL.format(b)), now)
+            page = get(URL.format(b))
+            found = parse(page, now)
+            if b == "IDV60078":
+                print("DEBUG links:", sorted(set(re.findall(r'/fwo/ID[NV]\d+/[^"]+', page)))[:40])
+                print("DEBUG snowy:", [m[:300] for m in re.findall(r"<tr>.{0,400}?Snowy.{0,400}?</tr>", page, re.S)][:4])
             gauges.update(found)
             print(f"{b}: {len(found)} gauges")
         except Exception as e:  # one region failing shouldn't lose the rest
