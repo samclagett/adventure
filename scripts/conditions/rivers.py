@@ -19,8 +19,10 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-# Latest River Heights bulletins: NSW regions, then Victoria's river height bulletins.
+# Latest River Heights bulletins: NSW regions, then Victoria's river height bulletins. IDV60143-IDV60146 add
+# Gippsland and the south, including the Snowy River at McKillops Bridge (East Gippsland).
 BULLETINS = ["IDN60140", "IDN60141", "IDN60143", "IDN60144", "IDN60145", "IDN60146", "IDN60147", "IDN60148",
+             "IDV60143", "IDV60144", "IDV60145", "IDV60146",
              "IDV60147", "IDV60148", "IDV60149", "IDV60150", "IDV60151"]
 URL = "https://www.bom.gov.au/cgi-bin/wrap_fwo.pl?{}.html"
 UA = "Mozilla/5.0 (adventure-app, personal trip planner; a few requests every 3 hours)"
